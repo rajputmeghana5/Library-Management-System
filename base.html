@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Library Management System{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-icon">▤</span><span>BookNest</span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <a href="{{ url_for('portfolio') }}" class="{{ 'active' if request.endpoint == 'portfolio' else '' }}">⌂ <span>Portfolio</span></a>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">▦ <span>Dashboard</span></a>
+      <a href="{{ url_for('books') }}" class="{{ 'active' if request.endpoint in ['books','add_book','edit_book'] else '' }}">▤ <span>Books</span></a>
+      <a href="{{ url_for('issues') }}" class="{{ 'active' if request.endpoint in ['issues','add_issue'] else '' }}">⇄ <span>Issue & Return</span></a>
+      <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' else '' }}">ⓘ <span>About Project</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="avatar">L</div><div><strong>Library Admin</strong><small>Administrator</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">LIBRARY WORKSPACE</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><a class="top-link" href="{{ url_for('books') }}">Manage library <span>↗</span></a></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer>BookNest Library Management System <span>•</span> Internship Project</footer>
+  </main>
+</body>
+</html>

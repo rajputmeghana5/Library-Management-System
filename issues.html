@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Issue & Return | BookNest{% endblock %}
+{% block heading %}Issue & return{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Record books borrowed by students and mark them when returned.</p></div>
+<div class="form-card issue-card"><div class="form-heading"><span class="quick-icon orange">⇄</span><div><h2>Issue a book</h2><p>Select an available book and enter the student's name.</p></div></div>
+<form method="post" action="{{ url_for('add_issue') }}" class="issue-form">
+<label>Student name<input name="student_name" maxlength="100" required placeholder="Enter student name"></label>
+<label>Select book<select name="book_id" required><option value="">Choose an available book</option>{% for book in available_books %}<option value="{{ book.id }}">{{ book.title }} ({{ book.available }} available)</option>{% endfor %}</select></label>
+<button class="btn primary" type="submit" {% if not available_books %}disabled{% endif %}>Issue book</button>
+</form></div>
+<div class="section-heading"><div><span class="eyebrow">BORROWING HISTORY</span><h2>Issue records</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>BOOK</th><th>STUDENT</th><th>ISSUED ON</th><th>RETURNED ON</th><th>STATUS / ACTION</th></tr></thead><tbody>
+{% for item in issues %}<tr><td class="book-cell">{{ item.title }}</td><td>{{ item.student_name }}</td><td>{{ item.issue_date }}</td><td>{{ item.return_date or '—' }}</td><td>{% if item.status == 'Issued' %}<form method="post" action="{{ url_for('return_issue', issue_id=item.id) }}"><button class="btn small success-btn" type="submit">Mark returned</button></form>{% else %}<span class="pill success">Returned</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="empty">No issue records yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

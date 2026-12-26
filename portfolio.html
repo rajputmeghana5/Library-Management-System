@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Portfolio | BookNest{% endblock %}
+{% block heading %}My portfolio{% endblock %}
+{% block content %}
+<section class="portfolio-hero" id="about">
+  <div class="portfolio-copy">
+    <span class="eyebrow light">STUDENT DEVELOPER PORTFOLIO</span>
+    <h2>Hello, I'm a Computer Science student.</h2>
+    <p>I enjoy building practical web applications and learning how frontend, backend and databases work together.</p>
+    <div class="hero-actions">
+      <a class="btn white-btn" href="#projects">View my project ↓</a>
+      <a class="btn outline-btn" href="#contact">Contact me</a>
+    </div>
+  </div>
+  <div class="portfolio-symbol">{"</>"}</div>
+</section>
+
+<section class="portfolio-section" id="skills">
+  <div class="portfolio-section-head"><span class="eyebrow">WHAT I WORK WITH</span><h2>Skills</h2><p>Technologies used to build and support this project.</p></div>
+  <div class="skill-grid">
+    <div class="skill-card"><span>🐍</span><strong>Python</strong><small>Backend programming</small></div>
+    <div class="skill-card"><span>⚙️</span><strong>Flask</strong><small>Web framework</small></div>
+    <div class="skill-card"><span>🌐</span><strong>HTML</strong><small>Page structure</small></div>
+    <div class="skill-card"><span>🎨</span><strong>CSS</strong><small>Responsive styling</small></div>
+    <div class="skill-card"><span>✨</span><strong>JavaScript</strong><small>Web interactivity</small></div>
+    <div class="skill-card"><span>🗄️</span><strong>SQLite / SQL</strong><small>Database operations</small></div>
+  </div>
+</section>
+
+<section class="portfolio-section" id="projects">
+  <div class="portfolio-section-head"><span class="eyebrow">SELECTED WORK</span><h2>Projects</h2><p>A practical full-stack application developed as an internship project.</p></div>
+  <article class="project-showcase">
+    <div class="project-visual"><div class="mock-window"><div class="mock-dots">● ● ●</div><div class="mock-title">BookNest</div><div class="mock-stats"><span>Book titles<b>24</b></span><span>Available<b>58</b></span><span>Issued<b>12</b></span></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div>
+    <div class="project-info"><span class="project-tag">FULL STACK WEB APP</span><h3>Library Management System</h3><p>A web application to organise book inventory and track student borrowing activity. Includes book CRUD, search, database integration, validation, and issue/return records.</p><div class="tech-tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>HTML</span><span>CSS</span></div><a class="btn primary" href="{{ url_for('dashboard') }}">Open live project locally →</a></div>
+  </article>
+</section>
+
+<section class="portfolio-section contact-section" id="contact">
+  <div class="portfolio-section-head"><span class="eyebrow">GET IN TOUCH</span><h2>Contact</h2><p>Interested in collaborating or discussing this project? Reach out.</p></div>
+  <div class="contact-card">
+    <div><span class="contact-icon">✉</span><h3>Let's connect</h3><p>Replace the sample details below with the contact details you want to publish in your portfolio.</p></div>
+    <div class="contact-details">
+      <p><strong>Email</strong><a href="mailto:your.email@example.com">your.email@example.com</a></p>
+      <p><strong>LinkedIn</strong><a href="https://www.linkedin.com/" target="_blank" rel="noopener">Add your LinkedIn profile URL</a></p>
+      <p><strong>GitHub</strong><a href="https://github.com/" target="_blank" rel="noopener">Add your GitHub profile URL</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

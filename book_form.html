@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | BookNest{% endblock %}
+{% block heading %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="form-card"><div class="form-heading"><span class="quick-icon purple">▤</span><div><h2>Book information</h2><p>Enter the details below. All fields are required.</p></div></div>
+<form method="post" class="book-form">
+  <label>Book title<input name="title" maxlength="150" required placeholder="e.g. The Alchemist" value="{{ book.title if book else '' }}"></label>
+  <label>Author name<input name="author" maxlength="100" required placeholder="e.g. Paulo Coelho" value="{{ book.author if book else '' }}"></label>
+  <label>Category<input name="category" maxlength="60" required placeholder="e.g. Fiction" value="{{ book.category if book else '' }}"></label>
+  <label>Total copies<input name="quantity" type="number" min="0" required placeholder="e.g. 5" value="{{ book.quantity if book else '' }}"></label>
+  <div class="form-actions"><a class="btn soft" href="{{ url_for('books') }}">Cancel</a><button class="btn primary" type="submit">{{ 'Save changes' if book else 'Add book' }}</button></div>
+</form></div>
+{% endblock %}
